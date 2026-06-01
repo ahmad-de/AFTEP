@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Home | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="rounded-[2rem] bg-gradient-to-br from-green-900 via-green-700 to-sprout p-8 text-white shadow-2xl shadow-green-200">
+            <p class="mb-3 inline-flex rounded-full bg-white/15 px-4 py-2 text-sm" data-i18n="hero_badge">Grow with informed agricultural planning</p>
+            <h1 class="max-w-2xl font-display text-4xl leading-tight lg:text-6xl" data-i18n="hero_title">AgriTech Farming Expansion Program for confident farming decisions</h1>
+            <p class="mt-5 max-w-2xl text-lg text-green-50" data-i18n="hero_text">Explore agricultural lands, discover support programs, and reach the ATFEP team through one clean and responsive portal.</p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a href="{{ url_for('lands') }}" class="rounded-full bg-white px-6 py-3 font-semibold text-green-800 transition hover:-translate-y-1" data-i18n="hero_cta_one">Explore Lands</a>
+                <a href="{{ url_for('ai_assistant') }}" class="rounded-full border border-white/50 px-6 py-3 font-semibold text-white transition hover:bg-white/10" data-i18n-dynamic="Smart Land Advisor">Smart Land Advisor</a>
+                <a href="{{ url_for('programs') }}" class="rounded-full border border-white/50 px-6 py-3 font-semibold text-white transition hover:bg-white/10" data-i18n="hero_cta_two">View Programs</a>
+            </div>
+        </div>
+        <div class="grid gap-4">
+            <div class="rounded-[2rem] overflow-hidden shadow-2xl shadow-green-100">
+                <img src="{{ url_for('static', filename='images/hero-6QnqiL5q.jpg') }}" alt="Agricultural landscape" class="w-full h-72 md:h-80 lg:h-[28rem] object-cover">
+            </div>
+            <div class="rounded-[2rem] bg-white p-6 shadow-xl shadow-green-100">
+                <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="hero_stats">Portal Snapshot</p>
+                <div class="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                    <div class="rounded-2xl bg-green-50 p-4">
+                        <p class="text-3xl font-bold text-leaf">{{ stats.lands }}</p>
+                        <p class="text-sm text-stone-600" data-i18n="stats_lands">Listed lands</p>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 p-4">
+                        <p class="text-3xl font-bold text-leaf">{{ stats.programs }}</p>
+                        <p class="text-sm text-stone-600" data-i18n="stats_programs">Program updates</p>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-50 p-4">
+                        <p class="text-3xl font-bold text-leaf">{{ stats.inquiries }}</p>
+                        <p class="text-sm text-stone-600" data-i18n="stats_inquiries">Farmer inquiries</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-[2rem] border border-green-100 bg-white/80 p-6">
+                <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="hero_highlight">Program Promise</p>
+                <h2 class="mt-3 font-display text-2xl text-stone-800" data-i18n="hero_card_title">Land access with practical guidance</h2>
+                <p class="mt-3 text-stone-600" data-i18n="hero_card_text">The portal blends land information, program timelines, and direct support so farmers can evaluate opportunities with less guesswork.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="rounded-[2rem] bg-gradient-to-r from-amber-100 via-white to-green-100 p-8 shadow-lg shadow-green-100">
+        <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+                <p class="text-sm uppercase tracking-[0.2em] text-stone-500">Decision Support Feature</p>
+                <h2 class="mt-3 font-display text-3xl text-stone-900">Match farmers to suitable land options</h2>
+                <p class="mt-3 text-stone-600">Use the smart advisor to rank land options by budget, district, crop interest, water preference, and size, with clear reasons behind each recommendation.</p>
+            </div>
+            <div class="flex justify-start lg:justify-end">
+                <a href="{{ url_for('ai_assistant') }}" class="rounded-full bg-leaf px-6 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-sprout" data-i18n-dynamic="Open Smart Advisor">Open Smart Advisor</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-3">
+        <div class="rounded-[2rem] bg-white p-7 shadow-lg shadow-green-100 lg:col-span-2">
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="about_label">About ATFEP</p>
+            <h2 class="mt-3 font-display text-3xl text-stone-900" data-i18n="about_heading">{{ about.heading }}</h2>
+            <p class="mt-4 text-stone-600" data-i18n="about_body">{{ about.body }}</p>
+        </div>
+        <div class="rounded-[2rem] bg-gradient-to-br from-stone-100 to-green-50 p-7">
+            <div class="rounded-[1rem] overflow-hidden mb-4">
+                <img src="{{ url_for('static', filename='images/about2-B2BwKgAv.jpg') }}" alt="ATFEP team and mission" class="w-full h-32 object-cover">
+            </div>
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="mission_label">Mission & Vision</p>
+            <div class="mt-4 space-y-4">
+                <div class="rounded-2xl bg-white p-4">
+                    <p class="font-semibold text-leaf" data-i18n="mission_title">Mission</p>
+                    <p class="mt-2 text-sm text-stone-600" data-i18n="mission_body">{{ about.mission }}</p>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                    <p class="font-semibold text-leaf" data-i18n="vision_title">Vision</p>
+                    <p class="mt-2 text-sm text-stone-600" data-i18n="vision_body">{{ about.vision }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="featured_lands_label">Featured Lands</p>
+            <h2 class="mt-2 font-display text-3xl text-stone-900" data-i18n="featured_lands_title">Highlighted opportunities across regions</h2>
+        </div>
+        <a href="{{ url_for('lands') }}" class="text-sm font-semibold text-leaf" data-i18n="see_all_lands">See all lands</a>
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {% for land in featured_lands %}
+        <article class="group rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <div class="flex items-center justify-between">
+                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-leaf" data-i18n-dynamic="{{ land.status }}">{{ land.status }}</span>
+                <span class="text-sm text-stone-400" data-i18n-dynamic="{{ land.district }}">{{ land.district }}</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl text-stone-900" data-i18n-dynamic="{{ land.title }}">{{ land.title }}</h3>
+            <p class="mt-3 text-sm text-stone-600" data-i18n-dynamic="{{ land.summary }}">{{ land.summary[:110] }}...</p>
+            <div class="mt-5 space-y-2 text-sm text-stone-600">
+                <p>{{ land.size_acres }} <span data-i18n="unit_acres">acres</span></p>
+                <p><span data-i18n="currency_pkr">PKR</span> {{ "{:,}".format(land.price_pkr) }}</p>
+                <p><span data-i18n-dynamic="{{ land.province }}">{{ land.province }}</span> | <span data-i18n-dynamic="{{ land.water_source }}">{{ land.water_source }}</span></p>
+            </div>
+            <a href="{{ url_for('land_detail', land_id=land.id) }}" class="mt-5 inline-flex text-sm font-semibold text-leaf">View details</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+        <div class="flex items-end justify-between gap-4">
+            <div>
+                <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="program_preview_label">Active Programs</p>
+                <h2 class="mt-2 font-display text-3xl text-stone-900" data-i18n="program_preview_title">Current support windows and field initiatives</h2>
+            </div>
+            <a href="{{ url_for('programs') }}" class="text-sm font-semibold text-leaf" data-i18n="see_all_programs">See all programs</a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+            {% for program in active_programs %}
+            <div class="rounded-[1.5rem] border border-green-100 bg-green-50 p-5">
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-leaf" data-i18n-dynamic="{{ program.status }}">{{ program.status }}</span>
+                <h3 class="mt-4 text-xl font-semibold" data-i18n-dynamic="{{ program.title }}">{{ program.title }}</h3>
+                <p class="mt-2 text-sm text-stone-600" data-i18n-dynamic="{{ program.summary }}">{{ program.summary[:120] }}...</p>
+                <p class="mt-4 text-sm text-stone-500">{{ program.start_date.strftime('%d %b %Y') }} <span data-i18n="date_to">to</span> {{ program.end_date.strftime('%d %b %Y') }}</p>
+                <a href="{{ url_for('program_detail', program_id=program.id) }}" class="mt-4 inline-flex text-sm font-semibold text-leaf">View details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="rounded-[2rem] bg-gradient-to-br from-stone-900 to-green-900 p-8 text-white">
+            <p class="text-sm uppercase tracking-[0.2em] text-green-200" data-i18n="faq_label">FAQ Preview</p>
+            <h2 class="mt-3 font-display text-3xl" data-i18n="faq_title">Common farmer questions answered</h2>
+            <p class="mt-3 text-green-50" data-i18n="faq_text">Quick answers about land review, eligibility, and support channels are available before you contact the team.</p>
+            <a href="{{ url_for('faq') }}" class="mt-6 inline-flex rounded-full bg-white px-5 py-3 font-semibold text-green-900" data-i18n="faq_cta">Open FAQ page</a>
+        </div>
+        <div class="space-y-4">
+            {% for item in featured_faqs %}
+            <div class="rounded-[1.5rem] bg-white p-5 shadow-md shadow-green-100">
+                <p class="text-sm font-semibold text-leaf" data-i18n-dynamic="{{ item.category }}">{{ item.category }}</p>
+                <h3 class="mt-2 text-lg font-semibold text-stone-900" data-i18n-dynamic="{{ item.question }}">{{ item.question }}</h3>
+                <p class="mt-2 text-sm text-stone-600" data-i18n-dynamic="{{ item.answer }}">{{ item.answer[:140] }}...</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 pb-14 lg:px-8">
+    <div class="rounded-[2rem] border border-green-100 bg-white p-8 shadow-lg shadow-green-100">
+        <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+                <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="contact_label">Contact Call To Action</p>
+                <h2 class="mt-3 font-display text-3xl text-stone-900" data-i18n="contact_title">Need support for a land inquiry or program question?</h2>
+                <p class="mt-3 text-stone-600" data-i18n="contact_text">Use the inquiry form to reach the ATFEP desk. Your message will be stored for admin review and sent to the designated email inbox when credentials are configured.</p>
+            </div>
+            <div class="flex justify-start lg:justify-end">
+                <a href="{{ url_for('contact') }}" class="rounded-full bg-leaf px-6 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-sprout" data-i18n="contact_button">Contact ATFEP</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

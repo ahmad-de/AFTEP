@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
+        <aside class="rounded-[2rem] bg-green-900 p-6 text-white">
+            <p class="text-sm uppercase tracking-[0.2em] text-green-200">Admin Panel</p>
+            <h1 class="mt-3 font-display text-3xl">Content Dashboard</h1>
+            <div class="mt-6 space-y-3 text-sm">
+                <a href="#stats" class="block rounded-xl bg-white/10 px-4 py-3">Dashboard Stats</a>
+                {% if current_user.role == 'superuser' %}
+                <a href="#admin-ids" class="block rounded-xl bg-white/10 px-4 py-3">Manage Admin IDs</a>
+                {% endif %}
+                <a href="#lands" class="block rounded-xl bg-white/10 px-4 py-3">Manage Lands</a>
+                <a href="#programs" class="block rounded-xl bg-white/10 px-4 py-3">Manage Programs</a>
+                <a href="#faqs" class="block rounded-xl bg-white/10 px-4 py-3">Manage FAQs</a>
+                <a href="#inquiries" class="block rounded-xl bg-white/10 px-4 py-3">Inquiries</a>
+                <a href="{{ url_for('admin_logout') }}" class="mt-6 block rounded-xl bg-white px-4 py-3 text-center font-semibold text-green-900">Logout</a>
+            </div>
+        </aside>
+
+        <div class="space-y-8">
+            <section id="stats" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <h2 class="font-display text-3xl text-stone-900">Dashboard Stats</h2>
+                <div class="mt-6 grid gap-4 md:grid-cols-5">
+                    <div class="rounded-[1.5rem] bg-green-50 p-5"><p class="text-sm text-stone-500">Lands</p><p class="mt-2 text-3xl font-bold text-leaf">{{ stats.lands }}</p></div>
+                    <div class="rounded-[1.5rem] bg-emerald-50 p-5"><p class="text-sm text-stone-500">Programs</p><p class="mt-2 text-3xl font-bold text-leaf">{{ stats.programs }}</p></div>
+                    <div class="rounded-[1.5rem] bg-stone-100 p-5"><p class="text-sm text-stone-500">FAQs</p><p class="mt-2 text-3xl font-bold text-leaf">{{ stats.faqs }}</p></div>
+                    <div class="rounded-[1.5rem] bg-amber-50 p-5"><p class="text-sm text-stone-500">Inquiries</p><p class="mt-2 text-3xl font-bold text-amber-700">{{ stats.inquiries }}</p></div>
+                    <div class="rounded-[1.5rem] bg-blue-50 p-5"><p class="text-sm text-stone-500">Admin IDs</p><p class="mt-2 text-3xl font-bold text-blue-700">{{ stats.admin_ids }}</p></div>
+                </div>
+            </section>
+
+            {% if current_user.role == 'superuser' %}
+            <section id="admin-ids" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <h2 class="font-display text-3xl text-stone-900">Manage Admin IDs</h2>
+                        <p class="mt-2 max-w-2xl text-sm text-stone-600">
+                            Superuser access belongs to <strong>{{ superuser_company_id }}</strong>. All other admin access is controlled by the database list below.
+                        </p>
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('save_admin_id') }}" class="mt-6 grid gap-4 md:grid-cols-[1fr_auto]">
+                    {{ admin_id_form.hidden_tag() }}
+                    <div>{{ admin_id_form.company_id.label(class="mb-2 block text-sm font-semibold") }}{{ admin_id_form.company_id(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    <div class="md:self-end"><button type="submit" class="w-fit rounded-full bg-leaf px-6 py-3 font-semibold text-white">Add Admin ID</button></div>
+                </form>
+                <div class="mt-8 overflow-x-auto">
+                    <table class="min-w-full text-left text-sm">
+                        <thead><tr class="border-b border-stone-200"><th class="px-4 py-3">Company ID</th><th class="px-4 py-3">Created</th><th class="px-4 py-3">Actions</th></tr></thead>
+                        <tbody>
+                            {% for item in allowed_admin_ids %}
+                            <tr class="border-b border-stone-100">
+                                <td class="px-4 py-4 font-semibold text-stone-900">{{ item.company_id }}</td>
+                                <td class="px-4 py-4 text-stone-600">{{ item.created_at.strftime('%d %b %Y') }}</td>
+                                <td class="px-4 py-4">
+                                    <form method="post" action="{{ url_for('delete_admin_id', allowed_id_id=item.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="rounded-full bg-red-50 px-3 py-1 text-red-700">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="px-4 py-6 text-stone-500">No admin IDs have been added yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {% endif %}
+
+            <section id="lands" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <h2 class="font-display text-3xl text-stone-900">Manage Lands</h2>
+                <form method="post" action="{{ url_for('save_land') }}" class="mt-6 grid gap-4">
+                    {{ land_form.hidden_tag() }}
+                    <input type="hidden" name="land_id" value="{{ edit_land.id if edit_land else '' }}">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>{{ land_form.title.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.title(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.district.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.district(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.province.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.province(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.soil_type.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.soil_type(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.size_acres.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.size_acres(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.price_pkr.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.price_pkr(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.water_source.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.water_source(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ land_form.crop_suitability.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.crop_suitability(class="w-full rounded-xl border border-stone-200 px-4 py-3", placeholder="Cotton, wheat, sugarcane") }}</div>
+                        <div>{{ land_form.status.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.status(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    </div>
+                    <div>{{ land_form.summary.label(class="mb-2 block text-sm font-semibold") }}{{ land_form.summary(class="min-h-[120px] w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    <label class="inline-flex items-center gap-3">{{ land_form.featured() }} <span>Feature this land on home page</span></label>
+                    <button type="submit" class="w-fit rounded-full bg-leaf px-6 py-3 font-semibold text-white">Save Land</button>
+                </form>
+                <div class="mt-8 overflow-x-auto">
+                    <table class="min-w-full text-left text-sm">
+                        <thead><tr class="border-b border-stone-200"><th class="px-4 py-3">Title</th><th class="px-4 py-3">Location</th><th class="px-4 py-3">Size</th><th class="px-4 py-3">Actions</th></tr></thead>
+                        <tbody>
+                            {% for land in lands %}
+                            <tr class="border-b border-stone-100">
+                                <td class="px-4 py-4">{{ land.title }}</td>
+                                <td class="px-4 py-4">{{ land.district }}, {{ land.province }}</td>
+                                <td class="px-4 py-4">{{ land.size_acres }} acres</td>
+                                <td class="px-4 py-4">
+                                    <div class="flex flex-wrap gap-2">
+                                        <a href="{{ url_for('dashboard', edit_land=land.id) }}" class="rounded-full bg-stone-100 px-3 py-1">Edit</a>
+                                        <form method="post" action="{{ url_for('delete_land', land_id=land.id) }}">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button class="rounded-full bg-red-50 px-3 py-1 text-red-700">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="programs" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <h2 class="font-display text-3xl text-stone-900">Manage Programs</h2>
+                <form method="post" action="{{ url_for('save_program') }}" class="mt-6 grid gap-4">
+                    {{ program_form.hidden_tag() }}
+                    <input type="hidden" name="program_id" value="{{ edit_program.id if edit_program else '' }}">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>{{ program_form.title.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.title(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ program_form.category.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.category(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ program_form.status.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.status(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ program_form.eligibility.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.eligibility(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ program_form.start_date.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.start_date(type="date", class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ program_form.end_date.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.end_date(type="date", class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    </div>
+                    <div>{{ program_form.summary.label(class="mb-2 block text-sm font-semibold") }}{{ program_form.summary(class="min-h-[120px] w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    <button type="submit" class="w-fit rounded-full bg-leaf px-6 py-3 font-semibold text-white">Save Program</button>
+                </form>
+                <div class="mt-8 grid gap-4 md:grid-cols-2">
+                    {% for program in programs %}
+                    <div class="rounded-[1.5rem] border border-stone-200 p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold">{{ program.title }}</h3>
+                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs text-leaf">{{ program.status }}</span>
+                        </div>
+                        <p class="mt-2 text-sm text-stone-600">{{ program.summary[:120] }}...</p>
+                        <p class="mt-3 text-xs text-stone-500">{{ program.start_date.strftime('%d %b %Y') }} to {{ program.end_date.strftime('%d %b %Y') }}</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <a href="{{ url_for('dashboard', edit_program=program.id) }}" class="rounded-full bg-stone-100 px-3 py-1">Edit</a>
+                            <form method="post" action="{{ url_for('delete_program', program_id=program.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="rounded-full bg-red-50 px-3 py-1 text-red-700">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="faqs" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <h2 class="font-display text-3xl text-stone-900">Manage FAQs</h2>
+                <form method="post" action="{{ url_for('save_faq') }}" class="mt-6 grid gap-4">
+                    {{ faq_form.hidden_tag() }}
+                    <input type="hidden" name="faq_id" value="{{ edit_faq.id if edit_faq else '' }}">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>{{ faq_form.question.label(class="mb-2 block text-sm font-semibold") }}{{ faq_form.question(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                        <div>{{ faq_form.category.label(class="mb-2 block text-sm font-semibold") }}{{ faq_form.category(class="w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    </div>
+                    <div>{{ faq_form.answer.label(class="mb-2 block text-sm font-semibold") }}{{ faq_form.answer(class="min-h-[120px] w-full rounded-xl border border-stone-200 px-4 py-3") }}</div>
+                    <label class="inline-flex items-center gap-3">{{ faq_form.featured() }} <span>Feature this FAQ on public pages</span></label>
+                    <button type="submit" class="w-fit rounded-full bg-leaf px-6 py-3 font-semibold text-white">Save FAQ</button>
+                </form>
+                <div class="mt-8 space-y-4">
+                    {% for item in faqs %}
+                    <div class="rounded-[1.5rem] border border-stone-200 p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-lg font-semibold">{{ item.question }}</h3>
+                                <p class="mt-2 text-sm text-stone-600">{{ item.answer[:150] }}...</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="{{ url_for('dashboard', edit_faq=item.id) }}" class="rounded-full bg-stone-100 px-3 py-1">Edit</a>
+                                <form method="post" action="{{ url_for('delete_faq', faq_id=item.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="rounded-full bg-red-50 px-3 py-1 text-red-700">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="inquiries" class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <h2 class="font-display text-3xl text-stone-900">View Inquiries</h2>
+                        <p class="mt-2 text-sm text-stone-600">Filter farmer messages by status, priority, category, name, email, or message text.</p>
+                    </div>
+                    <a href="{{ url_for('dashboard') }}#inquiries" class="rounded-full bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700">Clear Filters</a>
+                </div>
+                <form method="get" action="{{ url_for('dashboard') }}" class="mt-6 grid gap-4 rounded-[1.5rem] bg-stone-50 p-4 md:grid-cols-[1fr_160px_160px_auto]">
+                    <input type="text" name="inquiry_q" value="{{ inquiry_q }}" placeholder="Search inquiries" class="rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+                    <select name="inquiry_status" class="rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+                        <option value="all" {% if inquiry_status == 'all' %}selected{% endif %}>All Status</option>
+                        <option value="open" {% if inquiry_status == 'open' %}selected{% endif %}>Open</option>
+                        <option value="resolved" {% if inquiry_status == 'resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <select name="inquiry_priority" class="rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+                        <option value="all" {% if inquiry_priority == 'all' %}selected{% endif %}>All Priority</option>
+                        <option value="high" {% if inquiry_priority == 'high' %}selected{% endif %}>High</option>
+                        <option value="medium" {% if inquiry_priority == 'medium' %}selected{% endif %}>Medium</option>
+                        <option value="low" {% if inquiry_priority == 'low' %}selected{% endif %}>Low</option>
+                    </select>
+                    <button type="submit" class="rounded-xl bg-leaf px-5 py-3 font-semibold text-white">Filter</button>
+                </form>
+                <div class="mt-6 space-y-4">
+                    {% for inquiry in inquiries %}
+                    <div class="rounded-[1.5rem] border border-stone-200 p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <p class="font-semibold text-stone-900">{{ inquiry.name }} <span class="text-sm font-normal text-stone-500">({{ inquiry.email }})</span></p>
+                                <p class="mt-2 text-sm text-stone-600">{{ inquiry.message }}</p>
+                                <p class="mt-2 text-xs text-stone-500">Related land: {{ inquiry.land.title if inquiry.land else "General inquiry" }}</p>
+                                <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                                    <span class="rounded-full bg-blue-50 px-3 py-1 text-blue-700">Category: {{ inquiry.ai_category or "Pending" }}</span>
+                                    <span class="rounded-full bg-purple-50 px-3 py-1 text-purple-700">Priority: {{ inquiry.ai_priority or "Pending" }}</span>
+                                    {% if inquiry.ai_summary %}
+                                    <span class="rounded-full bg-stone-100 px-3 py-1 text-stone-700">{{ inquiry.ai_summary }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="rounded-full px-3 py-1 text-xs {% if inquiry.resolved %}bg-green-100 text-leaf{% else %}bg-amber-100 text-amber-700{% endif %}">
+                                    {{ "Resolved" if inquiry.resolved else "Open" }}
+                                </span>
+                                {% if not inquiry.resolved %}
+                                <form method="post" action="{{ url_for('resolve_inquiry', inquiry_id=inquiry.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="rounded-full bg-leaf px-4 py-2 text-sm font-semibold text-white">Mark Resolved</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="rounded-[1.5rem] border border-dashed border-stone-300 p-6 text-stone-500">
+                        No inquiries match the selected filters.
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

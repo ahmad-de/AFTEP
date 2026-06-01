@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}FAQ | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-green-100">
+        <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="faq_page_label">Frequently Asked Questions</p>
+        <h1 class="mt-3 font-display text-4xl text-stone-900" data-i18n="faq_page_title">Practical answers for farmers and applicants</h1>
+        <p class="mt-4 max-w-3xl text-stone-600" data-i18n="faq_page_text">This page gathers common questions into a simple accordion layout with category markers and featured support guidance.</p>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-4 md:grid-cols-[1fr_1fr_1fr_1.2fr]">
+        {% for category in categories %}
+        <div class="rounded-[1.5rem] bg-green-50 p-5">
+            <p class="text-sm text-stone-500" data-i18n="faq_category">Category</p>
+            <p class="mt-2 text-xl font-bold text-leaf" data-i18n-dynamic="{{ category }}">{{ category }}</p>
+        </div>
+        {% endfor %}
+        <div class="rounded-[1.5rem] bg-white p-5 shadow-md shadow-green-100">
+            <p class="text-sm text-stone-500" data-i18n="faq_search_label">Search FAQs</p>
+            <input id="faqSearch" type="text" placeholder="Type a keyword" data-i18n-placeholder="faq_search_placeholder" class="mt-3 w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div class="rounded-[2rem] bg-green-900 p-6 text-white">
+            <h2 class="font-display text-2xl" data-i18n="faq_featured_title">Featured FAQs</h2>
+            <div class="mt-4 space-y-4">
+                {% for item in featured %}
+                <div class="rounded-[1.5rem] bg-white/10 p-4">
+                    <p class="text-xs uppercase tracking-wide text-green-200" data-i18n-dynamic="{{ item.category }}">{{ item.category }}</p>
+                    <h3 class="mt-2 text-lg font-semibold" data-i18n-dynamic="{{ item.question }}">{{ item.question }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h2 class="font-display text-2xl text-stone-900" data-i18n="faq_accordion_title">FAQ Accordion List</h2>
+            <div class="mt-5 space-y-4">
+                {% for item in faqs %}
+                <details class="faq-item rounded-[1.5rem] border border-stone-200 p-4" data-search="{{ (item.question ~ ' ' ~ item.answer ~ ' ' ~ item.category)|lower }}">
+                    <summary class="cursor-pointer list-none font-semibold text-stone-900">
+                        <span data-i18n-dynamic="{{ item.question }}">{{ item.question }}</span>
+                        <span class="ml-3 rounded-full bg-stone-100 px-3 py-1 text-xs" data-i18n-dynamic="{{ item.category }}">{{ item.category }}</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-7 text-stone-600" data-i18n-dynamic="{{ item.answer }}">{{ item.answer }}</p>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="faq_general_title">General</h3>
+            <p class="mt-3 text-stone-600" data-i18n="faq_general_text">Overview questions about the portal, access, and ATFEP scope.</p>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="faq_farming_title">Farming</h3>
+            <p class="mt-3 text-stone-600" data-i18n="faq_farming_text">Land suitability, soil type, irrigation, and agricultural program relevance.</p>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="faq_support_title">Support</h3>
+            <p class="mt-3 text-stone-600" data-i18n="faq_support_text">Inquiry process, response expectations, and admin follow-up flow.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 pb-14 lg:px-8">
+    <div class="rounded-[2rem] bg-gradient-to-r from-stone-100 to-green-50 p-8">
+        <h2 class="font-display text-3xl text-stone-900" data-i18n="faq_more_help_title">Need more help?</h2>
+        <p class="mt-3 max-w-3xl text-stone-600" data-i18n="faq_more_help_text">If your question is not covered here, use the contact page to send a message and the inquiry will be visible inside the admin dashboard for review.</p>
+        <a href="{{ url_for('contact') }}" class="mt-5 inline-flex rounded-full bg-leaf px-6 py-3 font-semibold text-white" data-i18n="faq_contact_support">Contact Support</a>
+    </div>
+</section>
+{% endblock %}

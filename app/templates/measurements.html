@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Land Measurements | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-green-100">
+        <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="measurements_label">Pakistan Land Measurements</p>
+        <h1 class="mt-3 font-display text-4xl text-stone-900" data-i18n="measurements_title">Understand acre, kanal, marla, and hectare conversions</h1>
+        <p class="mt-4 max-w-3xl text-stone-600" data-i18n="measurements_text">This additional page keeps local land measurement knowledge close to the main portal so farmers can compare land sizes with familiar Pakistani units.</p>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-4 md:grid-cols-4">
+        {% for item in conversions %}
+        <div class="rounded-[1.5rem] bg-green-50 p-5">
+            <p class="text-sm text-stone-500" data-i18n-dynamic="{{ item.unit }}">{{ item.unit }}</p>
+            <p class="mt-2 text-2xl font-bold text-leaf" data-i18n-dynamic="{{ item.pakistan }}">{{ item.pakistan }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+        <h2 class="font-display text-3xl text-stone-900" data-i18n="measurements_table_title">Conversion Table</h2>
+        <div class="mt-6 overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+                <thead>
+                    <tr class="border-b border-stone-200 text-stone-500">
+                        <th class="px-4 py-3" data-i18n="measurements_base_unit">Base Unit</th>
+                        <th class="px-4 py-3" data-i18n="measurements_pakistan_unit">Pakistan Unit</th>
+                        <th class="px-4 py-3" data-i18n="measurements_metric">Metric / Imperial</th>
+                        <th class="px-4 py-3" data-i18n="measurements_common_use">Common Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in conversions %}
+                    <tr class="border-b border-stone-100">
+                        <td class="px-4 py-4 font-semibold" data-i18n-dynamic="{{ item.unit }}">{{ item.unit }}</td>
+                        <td class="px-4 py-4" data-i18n-dynamic="{{ item.pakistan }}">{{ item.pakistan }}</td>
+                        <td class="px-4 py-4" data-i18n-dynamic="{{ item.metric }}">{{ item.metric }}</td>
+                        <td class="px-4 py-4" data-i18n-dynamic="{{ item.common_use }}">{{ item.common_use }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="measurements_acre_title">Acre Use</h3>
+            <p class="mt-3 text-stone-600" data-i18n="measurements_acre_text">Useful for larger farmland comparisons and broad investment discussions.</p>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="measurements_kanal_title">Kanal Use</h3>
+            <p class="mt-3 text-stone-600" data-i18n="measurements_kanal_text">Common in local property discussions, especially in Punjab and Khyber Pakhtunkhwa.</p>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="measurements_marla_title">Marla Use</h3>
+            <p class="mt-3 text-stone-600" data-i18n="measurements_marla_text">Helpful for small plot segmentation and boundary understanding.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="rounded-[2rem] bg-gradient-to-r from-green-900 to-green-700 p-8 text-white">
+        <h2 class="font-display text-3xl" data-i18n="measurements_tips_title">Field Tips</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+            {% for tip in tips %}
+            <div class="rounded-[1.5rem] bg-white/10 p-4" data-i18n-dynamic="{{ tip }}">{{ tip }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 pb-14 lg:px-8">
+    <div class="rounded-[2rem] bg-stone-100 p-8">
+        <h2 class="font-display text-3xl text-stone-900" data-i18n="measurements_why_title">Why this page matters</h2>
+        <p class="mt-3 max-w-3xl text-stone-600" data-i18n="measurements_why_text">Land listings on the portal use acres for consistency, while this page keeps the local kanal and marla context that many users in Pakistan expect during practical land discussions.</p>
+    </div>
+</section>
+{% endblock %}

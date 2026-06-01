@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-green-100">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="rounded-full px-3 py-1 text-xs font-semibold {% if program.status == 'Ongoing' %}bg-green-100 text-leaf{% elif program.status == 'Upcoming' %}bg-amber-100 text-amber-700{% else %}bg-stone-100 text-stone-700{% endif %}" data-i18n-dynamic="{{ program.status }}">{{ program.status }}</span>
+                <span class="rounded-full bg-stone-100 px-3 py-1 text-xs text-stone-700" data-i18n-dynamic="{{ program.category }}">{{ program.category }}</span>
+            </div>
+            <h1 class="mt-5 font-display text-4xl text-stone-900" data-i18n-dynamic="{{ program.title }}">{{ program.title }}</h1>
+            <p class="mt-4 text-lg text-stone-600" data-i18n-dynamic="{{ program.summary }}">{{ program.summary }}</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="{{ url_for('contact') }}" class="rounded-full bg-leaf px-6 py-3 font-semibold text-white transition hover:bg-sprout" data-i18n="contact_button">Contact ATFEP</a>
+                <a href="{{ url_for('programs') }}" class="rounded-full border border-green-200 px-6 py-3 font-semibold text-leaf transition hover:bg-green-50">Back to Programs</a>
+            </div>
+        </div>
+        <div class="rounded-[2rem] bg-gradient-to-br from-stone-900 to-green-800 p-8 text-white shadow-xl shadow-green-100">
+            <p class="text-sm uppercase tracking-[0.2em] text-green-100">Program Details</p>
+            <div class="mt-6 space-y-4">
+                <div class="rounded-[1.5rem] bg-white/10 p-5">
+                    <p class="text-sm text-green-100" data-i18n="programs_duration">Duration</p>
+                    <p class="mt-2 text-xl font-semibold">{{ program.start_date.strftime('%d %b %Y') }} <span data-i18n="date_to">to</span> {{ program.end_date.strftime('%d %b %Y') }}</p>
+                </div>
+                <div class="rounded-[1.5rem] bg-white/10 p-5">
+                    <p class="text-sm text-green-100" data-i18n="programs_eligibility">Eligibility</p>
+                    <p class="mt-2 text-xl font-semibold" data-i18n-dynamic="{{ program.eligibility }}">{{ program.eligibility }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if related_programs %}
+<section class="mx-auto max-w-7xl px-4 py-6 pb-14 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400">Related Programs</p>
+            <h2 class="mt-2 font-display text-3xl text-stone-900">More in {{ program.category }}</h2>
+        </div>
+        <a href="{{ url_for('programs') }}" class="text-sm font-semibold text-leaf" data-i18n="see_all_programs">See all programs</a>
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {% for item in related_programs %}
+        <article class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-leaf" data-i18n-dynamic="{{ item.status }}">{{ item.status }}</span>
+            <h3 class="mt-4 font-display text-2xl text-stone-900" data-i18n-dynamic="{{ item.title }}">{{ item.title }}</h3>
+            <p class="mt-2 text-sm text-stone-600" data-i18n-dynamic="{{ item.summary }}">{{ item.summary[:120] }}...</p>
+            <a href="{{ url_for('program_detail', program_id=item.id) }}" class="mt-5 inline-flex text-sm font-semibold text-leaf">View details</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

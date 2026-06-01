@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Lands | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+        <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-green-100">
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="lands_label">ATFEP Land Directory</p>
+            <h1 class="mt-3 font-display text-4xl text-stone-900" data-i18n="lands_title">Browse farmland opportunities with practical details</h1>
+            <p class="mt-4 max-w-3xl text-stone-600" data-i18n="lands_text">Search by location or land profile, compare size and price, and send a direct inquiry for lands that match your farming plans.</p>
+        </div>
+        <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-green-100">
+            <img src="{{ url_for('static', filename='images/lands2-CRmjM-qc.webp') }}" alt="Agricultural farmland" class="w-full h-72 md:h-80 lg:h-[28rem] object-cover">
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="featured_lands_label">Featured Locations</p>
+            <h2 class="mt-2 font-display text-3xl text-stone-900" data-i18n="featured_lands_title">Southern Punjab sites across Cholistan, Rohi, Yazman, Fort Abbas, and Khanpur</h2>
+        </div>
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-green-100">
+            <img src="{{ url_for('static', filename='images/Derawar-Fort-csnAd7XJ.jpg') }}" alt="Derawar Fort agricultural region" class="w-full h-64 object-cover">
+            <div class="p-6 bg-white">
+                <h3 class="font-display text-xl text-stone-900">Derawar Fort and Yazman Belt</h3>
+                <p class="mt-2 text-stone-600">A Bahawalpur-side Cholistan zone linking desert-edge farming activity around Derawar and Yazman.</p>
+            </div>
+        </div>
+        <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-green-100">
+            <img src="{{ url_for('static', filename='images/lands4-Cv1V7Qhs.webp') }}" alt="Prime agricultural land" class="w-full h-64 object-cover">
+            <div class="p-6 bg-white">
+                <h3 class="font-display text-xl text-stone-900">Fort Abbas and Khanpur Corridor</h3>
+                <p class="mt-2 text-stone-600">Featured Southern Punjab farmland highlighting Rohi-linked plots near Fort Abbas and cultivated land around Khanpur.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="mb-6 rounded-[2rem] bg-gradient-to-r from-green-900 to-emerald-700 p-6 text-white shadow-lg shadow-green-100">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-sm uppercase tracking-[0.2em] text-green-100">Smart Recommendation</p>
+                <h2 class="mt-2 font-display text-3xl">Need help choosing a land?</h2>
+                <p class="mt-3 max-w-3xl text-green-50">Use the Smart Advisor to rank listed lands by budget, crop interest, water preference, district, and minimum acreage.</p>
+            </div>
+            <a href="{{ url_for('ai_assistant') }}" class="rounded-full bg-white px-5 py-3 font-semibold text-green-900 transition hover:-translate-y-1" data-i18n-dynamic="Open Smart Advisor">Open Smart Advisor</a>
+        </div>
+    </div>
+    <form method="get" class="grid gap-4 rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100 md:grid-cols-[1fr_220px_160px]">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search lands, district, or soil type" data-i18n-placeholder="lands_search_placeholder" class="rounded-xl border border-stone-200 px-4 py-3 outline-none ring-0 focus:border-green-400">
+        <select name="province" class="rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+            <option value="" data-i18n="lands_all_provinces">All Provinces</option>
+            {% for item in provinces %}
+            <option value="{{ item }}" {% if province == item %}selected{% endif %} data-i18n-dynamic="{{ item }}">{{ item }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="rounded-xl bg-leaf px-4 py-3 font-semibold text-white transition hover:bg-sprout" data-i18n="lands_search_button">Search</button>
+    </form>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-[1.5rem] bg-green-50 p-5">
+            <p class="text-sm text-stone-500" data-i18n="lands_metric_label">Measurement View</p>
+            <p class="mt-2 text-2xl font-bold text-leaf" data-i18n="lands_metric_value">Acres + Local Units</p>
+        </div>
+        <div class="rounded-[1.5rem] bg-white p-5 shadow-md shadow-green-100">
+            <p class="text-sm text-stone-500" data-i18n="lands_price_label">Price Display</p>
+            <p class="mt-2 text-2xl font-bold text-leaf" data-i18n="lands_price_value">PKR Based</p>
+        </div>
+        <div class="rounded-[1.5rem] bg-stone-100 p-5">
+            <p class="text-sm text-stone-500" data-i18n="lands_location_label">Location Tags</p>
+            <p class="mt-2 text-2xl font-bold text-leaf" data-i18n="lands_location_value">District + Province</p>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {% for land in lands %}
+        <article class="group rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+            <div class="flex items-center justify-between">
+                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-leaf" data-i18n-dynamic="{{ land.status }}">{{ land.status }}</span>
+                <span class="rounded-full bg-stone-100 px-3 py-1 text-xs" data-i18n-dynamic="{{ land.district }}">{{ land.district }}</span>
+            </div>
+            <h2 class="mt-4 font-display text-2xl text-stone-900" data-i18n-dynamic="{{ land.title }}">{{ land.title }}</h2>
+            <p class="mt-3 text-sm text-stone-600" data-i18n-dynamic="{{ land.summary }}">{{ land.summary }}</p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl bg-green-50 p-4">
+                    <p class="text-xs uppercase tracking-wide text-stone-500" data-i18n="lands_size">Size</p>
+                    <p class="mt-1 text-lg font-semibold text-leaf">{{ land.size_acres }} <span data-i18n="unit_acres">acres</span></p>
+                    <p class="text-xs text-stone-500">{{ "%.1f"|format(land.size_acres * 8) }} <span data-i18n="unit_kanal">kanal</span></p>
+                </div>
+                <div class="rounded-2xl bg-stone-50 p-4">
+                    <p class="text-xs uppercase tracking-wide text-stone-500" data-i18n="lands_price">Price</p>
+                    <p class="mt-1 text-lg font-semibold text-leaf"><span data-i18n="currency_pkr">PKR</span> {{ "{:,}".format(land.price_pkr) }}</p>
+                    <p class="text-xs text-stone-500" data-i18n-dynamic="{{ land.province }}">{{ land.province }}</p>
+                </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-700" data-i18n-dynamic="{{ land.soil_type }}">{{ land.soil_type }}</span>
+                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs text-amber-700" data-i18n-dynamic="{{ land.water_source }}">{{ land.water_source }}</span>
+                {% if land.crop_suitability %}
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs text-blue-700" data-i18n-dynamic="{{ land.crop_suitability }}">{{ land.crop_suitability }}</span>
+                {% endif %}
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ url_for('land_detail', land_id=land.id) }}" class="inline-flex rounded-full border border-green-200 px-5 py-3 text-sm font-semibold text-leaf transition hover:bg-green-50">View Details</a>
+                <a href="{{ url_for('contact') }}?land={{ land.id }}" class="inline-flex rounded-full bg-leaf px-5 py-3 text-sm font-semibold text-white transition hover:bg-sprout" data-i18n="lands_apply">Apply Inquiry</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+        <!-- <h3 class="font-display text-2xl text-stone-900">Pagination</h3> -->
+        <div class="mt-4 flex flex-wrap gap-3">
+            {% for page_no in range(1, total_pages + 1) %}
+            <a href="{{ url_for('lands', q=query, province=province, page=page_no) }}" class="rounded-full px-4 py-2 text-sm font-semibold {% if page_no == page %}bg-leaf text-white{% else %}bg-stone-100 text-stone-700{% endif %}">
+                {{ page_no }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 pb-14 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-3">
+        <div class="rounded-[2rem] bg-green-900 p-6 text-white">
+            <h3 class="font-display text-2xl" data-i18n="lands_tip_title">Farmer Tip</h3>
+            <p class="mt-3 text-green-50" data-i18n="lands_tip_text">Always compare size, irrigation access, and soil type before evaluating price alone.</p>
+        </div>
+        <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="lands_measurement_title">Measurement Help</h3>
+            <p class="mt-3 text-stone-600" data-i18n="lands_measurement_text">Need local conversions? Visit the land measurements page for acre, kanal, and marla guidance.</p>
+        </div>
+        <div class="rounded-[2rem] bg-stone-100 p-6">
+            <h3 class="font-display text-2xl text-stone-900" data-i18n="lands_support_title">Quick Support</h3>
+            <p class="mt-3 text-stone-600" data-i18n="lands_support_text">If a land interests you, use the inquiry button and the admin team can follow up from the dashboard.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

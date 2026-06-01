@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Contact | ATFEP{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-green-100">
+            <p class="text-sm uppercase tracking-[0.2em] text-stone-400" data-i18n="contact_page_label">Contact ATFEP</p>
+            <h1 class="mt-3 font-display text-4xl text-stone-900" data-i18n="contact_page_title">Send an inquiry to the agricultural support desk</h1>
+            <p class="mt-4 max-w-3xl text-stone-600" data-i18n="contact_page_text">Your message is stored in the portal and can also be emailed to the official inbox when SMTP credentials are configured.</p>
+        </div>
+        <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-green-100">
+            <img src="{{ url_for('static', filename='images/Derawar_Fort,_Bahawalpur_I.jpg') }}" alt="Contact ATFEP office" class="w-full h-72 md:h-80 lg:h-[28rem] object-cover">
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+            <h2 class="font-display text-3xl text-stone-900" data-i18n="contact_form_title">Inquiry Form</h2>
+            <form method="post" class="mt-6 space-y-5">
+                {{ form.hidden_tag() }}
+                <div>
+                    {{ form.name.label(class="mb-2 block text-sm font-semibold text-stone-700", **{"data-i18n": "contact_form_name"}) }}
+                    {{ form.name(class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400") }}
+                </div>
+                <div>
+                    {{ form.email.label(class="mb-2 block text-sm font-semibold text-stone-700", **{"data-i18n": "contact_form_email"}) }}
+                    {{ form.email(class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400") }}
+                </div>
+                <div>
+                    {{ form.land_id.label(class="mb-2 block text-sm font-semibold text-stone-700", **{"data-i18n": "contact_form_land"}) }}
+                    <select id="{{ form.land_id.id }}" name="{{ form.land_id.name }}" class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400">
+                        {% for value, label in form.land_id.choices %}
+                            {% if value == 0 %}
+                            <option value="{{ value }}" {% if form.land_id.data == value %}selected{% endif %} data-i18n="contact_form_general">{{ label }}</option>
+                            {% else %}
+                            <option value="{{ value }}" {% if form.land_id.data == value %}selected{% endif %} data-i18n-dynamic="{{ label }}">{{ label }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    {{ form.message.label(class="mb-2 block text-sm font-semibold text-stone-700", **{"data-i18n": "contact_form_message"}) }}
+                    {{ form.message(class="min-h-[160px] w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-green-400") }}
+                </div>
+                <button type="submit" class="rounded-full bg-leaf px-6 py-3 font-semibold text-white transition hover:bg-sprout" data-i18n="contact_form_submit">Send Inquiry</button>
+            </form>
+        </div>
+        <div class="space-y-6">
+            <div class="rounded-[2rem] bg-gradient-to-br from-green-900 to-green-700 p-6 text-white">
+                <div class="rounded-[1rem] overflow-hidden mb-4">
+                    <img src="{{ url_for('static', filename='images/Derawar_Fort,_Bahawalpur_I.jpg') }}" alt="ATFEP office location" class="w-full h-32 object-cover opacity-90">
+                </div>
+                <h2 class="font-display text-2xl" data-i18n="contact_office_title">Office Info</h2>
+                <div class="mt-4 space-y-2 text-sm text-green-50">
+                    <p>Email: {{ support_email }}</p>
+                    <p><span data-i18n="contact_hours_prefix">Hours:</span> <span data-i18n="contact_hours_text">Monday to Friday, 9 AM to 5 PM</span></p>
+                    <p><span data-i18n="contact_desk_prefix">Support Desk:</span> <span data-i18n="contact_desk_text">Regional agricultural assistance office</span></p>
+                </div>
+            </div>
+            <div class="rounded-[2rem] bg-white p-6 shadow-lg shadow-green-100">
+                <h2 class="font-display text-2xl text-stone-900" data-i18n="contact_map_title">Regional Coverage</h2>
+                <div class="mt-4 flex h-48 items-center justify-center rounded-[1.5rem] border border-dashed border-green-300 bg-green-50 text-sm text-stone-500">
+                    <span data-i18n="contact_map_text">Bahawalpur, Bahawalnagar, Rahim Yar Khan, Cholistan, Rohi, Yazman, Fort Abbas, and Khanpur</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-2 pb-14 lg:px-8">
+    <div class="rounded-[2rem] bg-white p-8 shadow-lg shadow-green-100">
+        <h2 class="font-display text-3xl text-stone-900" data-i18n="contact_recent_title">Recent Inquiries Snapshot</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {% for inquiry in inquiries %}
+            <div class="rounded-[1.5rem] border border-stone-200 p-4">
+                <div class="flex items-center justify-between">
+                    <p class="font-semibold text-stone-900" data-i18n-dynamic="{{ inquiry.name }}">{{ inquiry.name }}</p>
+                    <span class="rounded-full px-3 py-1 text-xs {% if inquiry.resolved %}bg-green-100 text-leaf{% else %}bg-amber-100 text-amber-700{% endif %}">
+                        <span data-i18n="{{ 'contact_status_resolved' if inquiry.resolved else 'contact_status_open' }}">{{ "Resolved" if inquiry.resolved else "Open" }}</span>
+                    </span>
+                </div>
+                <p class="mt-2 text-sm text-stone-500">{{ inquiry.email }}</p>
+                <p class="mt-3 text-sm text-stone-600" data-i18n-dynamic="{{ inquiry.message }}">{{ inquiry.message[:120] }}...</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
